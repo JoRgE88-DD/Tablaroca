@@ -3,194 +3,244 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>D&D MATERIAL</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#090909;
-  color:#eee;
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:30px 20px;
-  text-align:center;
-  border-bottom:1px solid #555;
-  background:#111;
-}
-.logo{
-  color:#c5c5c5;
-  font-size:32px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-shadow:1px 2px 4px #777;
-}
-.sub{color:#aaa;font-size:13px;margin-top:8px}
-main{padding:22px;max-width:600px;margin:auto}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:#111;border-bottom:1px solid #666}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:#ccc}
+.sub{font-size:12px;color:#aaa;margin-top:7px}
+main{max-width:650px;margin:auto;padding:18px}
 h2{color:#ccc;font-size:21px}
-.menu button,.action{
-  width:100%;
-  padding:19px;
-  margin:9px 0;
-  border:1px solid #777;
-  border-radius:12px;
-  background:linear-gradient(145deg,#292929,#111);
-  color:#eee;
-  font-size:17px;
-  text-align:left;
-}
-button:active{opacity:.7}
-.panel{
-  border:1px solid #555;
-  border-radius:14px;
-  padding:18px;
-  margin-top:18px;
-  background:#151515;
-}
-label{display:block;color:#bbb;margin:15px 0 7px}
-input{
-  width:100%;
-  padding:14px;
-  border-radius:8px;
-  border:1px solid #777;
-  background:#080808;
-  color:white;
-  font-size:18px;
-}
-.primary{
-  background:linear-gradient(145deg,#ddd,#777);
-  color:#111;
-  font-weight:bold;
-  text-align:center;
-}
-.result{
-  line-height:1.8;
-  color:#ddd;
-  overflow-wrap:anywhere;
-}
-small{color:#999}
+h3{color:#ccc;font-size:17px;margin-top:24px}
+.panel{background:#151515;border:1px solid #555;border-radius:14px;padding:17px;margin:14px 0}
+button{width:100%;padding:17px;margin:8px 0;border-radius:11px;border:1px solid #777;background:linear-gradient(145deg,#333,#111);color:#eee;font-size:16px}
+.primary{background:linear-gradient(145deg,#ddd,#888);color:#111;font-weight:bold}
+.back{background:none;border:0;text-align:left;color:#ccc;padding:8px 0}
+label{display:block;color:#bbb;margin:13px 0 6px;font-size:14px}
+input,select{width:100%;padding:13px;background:#080808;color:white;border:1px solid #777;border-radius:8px;font-size:17px}
+small,.note{color:#aaa;line-height:1.6}
 .hidden{display:none}
-.back{
-  background:none;border:0;color:#ccc;
-  font-size:16px;padding:8px 0;
-}
+.result{line-height:1.8;overflow-wrap:anywhere}
+.result li{margin:5px 0}
+hr{border:0;border-top:1px solid #555;margin:15px 0}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">D&D MATERIAL</div>
-  <div class="sub">CALCULADORA DE MATERIALES</div>
+ <div class="logo">D&D MATERIAL</div>
+ <div class="sub">CALCULADORA DE MATERIALES</div>
 </header>
-
 <main>
-  <section id="inicio">
-    <h2>Selecciona un módulo</h2>
-    <div class="menu">
-      <button onclick="abrir('plafones')">▰ Plafones</button>
-      <button onclick="proximamente('Muros y bardas')">▤ Muros y bardas</button>
-      <button onclick="proximamente('Forros')">▥ Forros</button>
-      <button onclick="proximamente('Muebles y alacenas')">▣ Muebles y alacenas</button>
-      <button onclick="proximamente('Fibrocemento y Durock')">▧ Fibrocemento y Durock</button>
-      <button onclick="proximamente('Empastado y acabados')">▤ Empastado y acabados</button>
-    </div>
-  </section>
 
-  <section id="plafones" class="hidden">
-    <button class="back" onclick="volver()">← Regresar</button>
-    <h2>PLAFONES</h2>
-    <div class="menu">
-      <button onclick="nuevo()">＋ Proyecto nuevo</button>
-      <button onclick="guardados()">▤ Proyectos guardados</button>
-    </div>
-  </section>
+<section id="inicio">
+ <h2>Selecciona un módulo</h2>
+ <button onclick="abrir('plafones')">▰ Plafones</button>
+ <button onclick="alert('Próximamente')">▤ Muros y bardas</button>
+ <button onclick="alert('Próximamente')">▥ Forros</button>
+ <button onclick="alert('Próximamente')">▣ Muebles y alacenas</button>
+ <button onclick="alert('Próximamente')">▧ Fibrocemento y Durock</button>
+ <button onclick="alert('Próximamente')">▤ Empastado y acabados</button>
+</section>
 
-  <section id="nuevo" class="hidden">
-    <button class="back" onclick="abrir('plafones')">← Regresar</button>
-    <h2>Proyecto nuevo</h2>
-    <div class="panel">
-      <label>Largo (metros)</label>
-      <input id="largo" type="number" min="0.01" step="0.01" placeholder="Ej. 5">
-      <label>Ancho (metros)</label>
-      <input id="ancho" type="number" min="0.01" step="0.01" placeholder="Ej. 4">
-      <button class="action primary" onclick="calcular()">CALCULAR MATERIALES</button>
-    </div>
-    <div id="resultado" class="panel hidden"></div>
-  </section>
+<section id="plafones" class="hidden">
+ <button class="back" onclick="abrir('inicio')">← Regresar</button>
+ <h2>PLAFONES</h2>
+ <button onclick="nuevo()">＋ Proyecto nuevo</button>
+ <button onclick="guardados()">▤ Proyectos guardados</button>
+</section>
 
-  <section id="guardados" class="hidden">
-    <button class="back" onclick="abrir('plafones')">← Regresar</button>
-    <h2>Proyectos guardados</h2>
-    <div id="lista" class="panel">Todavía no hay proyectos guardados.</div>
-  </section>
+<section id="nuevo" class="hidden">
+ <button class="back" onclick="abrir('plafones')">← Regresar</button>
+ <h2>Nuevo proyecto de plafón</h2>
+
+ <div class="panel">
+  <h3>1. Medidas del plafón</h3>
+  <label>Largo (metros)</label>
+  <input id="largo" type="number" min="0.1" step="0.01" placeholder="Ej. 15">
+  <label>Ancho (metros)</label>
+  <input id="ancho" type="number" min="0.1" step="0.01" placeholder="Ej. 4.75">
+
+  <h3>2. Condiciones de instalación</h3>
+  <label>Distancia entre la losa y el plafón (cm)</label>
+  <input id="altura" type="number" min="0" step="1" placeholder="Ej. 100">
+
+  <label>¿Dónde se sujetará la estructura?</label>
+  <select id="soporte" onchange="cambiarSoporte()">
+   <option value="">Selecciona una opción</option>
+   <option value="vigas">A vigas existentes</option>
+   <option value="concreto">Directamente al concreto</option>
+  </select>
+
+  <div id="datosVigas" class="hidden">
+   <label>Separación entre vigas (cm), si se conoce</label>
+   <input id="separacionVigas" type="number" min="1" placeholder="Ej. 60">
+   <label>¿Las vigas permiten colocar los suspensores?</label>
+   <select id="sujecionVigas">
+    <option value="si">Sí</option>
+    <option value="no">No / requiere revisión</option>
+   </select>
+  </div>
+
+  <h3>3. Distribución de la estructura</h3>
+  <p class="note">Valores iniciales de referencia, editables. Confirma las separaciones permitidas para el sistema y las cargas con el fabricante antes de construir.</p>
+
+  <label>Separación entre canales de carga (cm)</label>
+  <input id="sepCarga" type="number" value="122" min="1">
+
+  <label>Separación entre canales listón (cm)</label>
+  <input id="sepListon" type="number" value="40.6" min="1">
+
+  <label>Separación entre suspensores sobre cada canal de carga (cm)</label>
+  <input id="sepSuspensor" type="number" value="100" min="1">
+
+  <h3>4. Refuerzos y consumibles</h3>
+  <label>Metros lineales adicionales de perfil de refuerzo (si se necesitan)</label>
+  <input id="refuerzo" type="number" min="0" step="0.1" value="0">
+
+  <label>Tornillos para Tablaroca por lámina (estimación editable)</label>
+  <input id="tornillos" type="number" min="1" value="30">
+
+  <label>Longitud comercial de perfiles (metros)</label>
+  <input id="perfil" type="number" min="0.1" step="0.05" value="3.05">
+
+  <label>Desperdicio adicional (%)</label>
+  <input id="desperdicio" type="number" min="0" max="50" value="10">
+
+  <button class="primary" onclick="calcular()">CALCULAR MATERIALES</button>
+ </div>
+ <div id="resultado" class="panel hidden"></div>
+</section>
+
+<section id="guardados" class="hidden">
+ <button class="back" onclick="abrir('plafones')">← Regresar</button>
+ <h2>Proyectos guardados</h2>
+ <div id="lista" class="panel"></div>
+</section>
+
 </main>
-
 <script>
-function ocultar(){
-  ['inicio','plafones','nuevo','guardados'].forEach(id=>
-    document.getElementById(id).classList.add('hidden'));
-}
+let proyectoActual=null;
+
 function abrir(id){
-  ocultar();
-  document.getElementById(id).classList.remove('hidden');
+ ['inicio','plafones','nuevo','guardados'].forEach(x=>
+ document.getElementById(x).classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
 }
-function volver(){abrir('inicio')}
 function nuevo(){
-  document.getElementById('largo').value='';
-  document.getElementById('ancho').value='';
-  document.getElementById('resultado').classList.add('hidden');
-  abrir('nuevo');
+ document.querySelectorAll('#nuevo input').forEach(x=>{
+  if(x.id==='sepCarga')x.value=122;
+  else if(x.id==='sepListon')x.value=40.6;
+  else if(x.id==='sepSuspensor')x.value=100;
+  else if(x.id==='tornillos')x.value=30;
+  else if(x.id==='perfil')x.value=3.05;
+  else if(x.id==='desperdicio')x.value=10;
+  else if(x.id==='refuerzo')x.value=0;
+  else x.value='';
+ });
+ document.getElementById('soporte').value='';
+ document.getElementById('datosVigas').classList.add('hidden');
+ document.getElementById('resultado').classList.add('hidden');
+ proyectoActual=null;
+ abrir('nuevo');
 }
-function proximamente(nombre){
-  alert(nombre+' estará disponible próximamente.');
+function cambiarSoporte(){
+ const esViga=document.getElementById('soporte').value==='vigas';
+ document.getElementById('datosVigas').classList.toggle('hidden',!esViga);
 }
+function valor(id){return Number(document.getElementById(id).value)}
+function piezas(metros,comercial){return Math.ceil(metros/comercial)}
+function conDesperdicio(n,p){return Math.ceil(n*(1+p/100))}
 function calcular(){
-  const largo=Number(document.getElementById('largo').value);
-  const ancho=Number(document.getElementById('ancho').value);
-  if(largo<=0||ancho<=0){
-    alert('Ingresa medidas válidas.');
-    return;
-  }
-  const area=largo*ancho;
-  const laminas=Math.ceil(area/(1.22*2.44));
-  const perimetro=2*(largo+ancho);
-  const perimetral=Math.ceil(perimetro/3.05);
-  const datos={
-    nombre:'Plafón '+largo+' x '+ancho+' m',
-    largo,ancho,area,laminas,perimetral,
-    fecha:new Date().toLocaleDateString('es-MX')
-  };
-  const resultado=document.getElementById('resultado');
-  resultado.innerHTML=`
-    <h2>Resultado del proyecto</h2>
-    <div class="result">
-    <b>Superficie:</b> ${area.toFixed(2)} m²<br>
-    <b>Láminas de 1.22 x 2.44 m:</b> ${laminas} piezas<br>
-    <b>Canal perimetral de 3.05 m:</b> ${perimetral} piezas<br>
-    <hr>
-    <small>Estimación inicial. Faltan definir el sistema estructural,
-    separaciones, apoyos y especificaciones para calcular los demás perfiles,
-    anclajes y tornillería. No es un cálculo estructural certificado.</small>
-    </div>
-    <button class="action primary" onclick="guardar()">GUARDAR PROYECTO</button>
-  `;
-  resultado.classList.remove('hidden');
-  window.proyectoActual=datos;
+ const L=valor('largo'),A=valor('ancho'),H=valor('altura');
+ const soporte=document.getElementById('soporte').value;
+ const sc=valor('sepCarga')/100;
+ const sl=valor('sepListon')/100;
+ const ss=valor('sepSuspensor')/100;
+ const perfil=valor('perfil'),desp=valor('desperdicio');
+ const ref=valor('refuerzo'),tornillos=valor('tornillos');
+
+ if(!(L>0&&A>0&&H>=0&&sc>0&&sl>0&&ss>0&&perfil>0)||
+    !soporte||desp<0||desp>50||ref<0||tornillos<1){
+  alert('Revisa las medidas y todos los datos de instalación.');
+  return;
+ }
+ if(soporte==='vigas'&&document.getElementById('sujecionVigas').value==='no'){
+  alert('Hay que definir un sistema de sujeción compatible con las vigas antes de calcular los suspensores.');
+  return;
+ }
+
+ const area=L*A;
+ const perimetro=2*(L+A);
+ const laminas=conDesperdicio(Math.ceil(area/(1.22*2.44)),desp);
+ const canalesCarga=Math.ceil(A/sc)+1;
+ const metrosCarga=canalesCarga*L;
+ const piezasCarga=conDesperdicio(piezas(metrosCarga,perfil),desp);
+
+ const lineasListon=Math.ceil(L/sl)+1;
+ const metrosListon=lineasListon*A;
+ const piezasListon=conDesperdicio(piezas(metrosListon,perfil),desp);
+
+ const suspensoresPorLinea=Math.ceil(L/ss)+1;
+ const suspensores=canalesCarga*suspensoresPorLinea;
+ const alambrePorPunto=(H/100)+0.30;
+ const alambre=suspensores*alambrePorPunto;
+ const perimetrales=conDesperdicio(piezas(perimetro,perfil),desp);
+ const piezasRefuerzo=ref>0?conDesperdicio(piezas(ref,perfil),desp):0;
+ const tornillosTotal=laminas*tornillos;
+
+ const fijaciones=soporte==='concreto'
+  ?suspensores:'Depende del tipo de unión a las vigas';
+ const nombre='Plafón '+L+' x '+A+' m';
+
+ proyectoActual={
+  nombre,L,A,H,soporte,area,laminas,perimetrales,
+  piezasCarga,piezasListon,piezasRefuerzo,
+  suspensores,alambre,tornillosTotal,fijaciones
+ };
+
+ document.getElementById('resultado').innerHTML=`
+ <h2>Materiales estimados</h2>
+ <div class="result">
+ <b>Proyecto:</b> ${nombre}<br>
+ <b>Superficie:</b> ${area.toFixed(2)} m²<br>
+ <b>Distancia a la losa:</b> ${H} cm<br>
+ <b>Sujeción:</b> ${soporte==='vigas'?'Vigas':'Concreto'}
+ <hr>
+ <b>LISTA DE MATERIALES</b>
+ <ul>
+ <li>Láminas Tablaroca 1.22 x 2.44 m: <b>${laminas} piezas</b></li>
+ <li>Canal perimetral: <b>${perimetrales} piezas de ${perfil} m</b></li>
+ <li>Canal de carga: <b>${piezasCarga} piezas de ${perfil} m</b></li>
+ <li>Canal listón: <b>${piezasListon} piezas de ${perfil} m</b></li>
+ <li>Perfil de refuerzo adicional: <b>${piezasRefuerzo} piezas de ${perfil} m</b></li>
+ <li>Suspensores: <b>${suspensores} puntos estimados</b></li>
+ <li>Alambre galvanizado: <b>${alambre.toFixed(1)} metros estimados</b></li>
+ <li>Tornillos para Tablaroca: <b>${tornillosTotal} piezas estimadas</b></li>
+ <li>Anclajes: <b>${fijaciones==='Depende del tipo de unión a las vigas'?'Definir según la unión a las vigas':fijaciones+' puntos estimados'}</b></li>
+ </ul>
+ <hr>
+ <small>Los cálculos de perfiles y suspensores representan una distribución geométrica preliminar basada en las separaciones introducidas. No verifican capacidad, calibre, claros, cargas, anclajes ni compatibilidad del sistema. El alambre considera 30 cm adicionales por punto, como reserva estimada. No incluye empalmes, cortes especiales ni accesorios específicos. Verificar el sistema con el fabricante o un profesional antes de instalar.</small>
+ </div>
+ <button class="primary" onclick="guardar()">GUARDAR PROYECTO</button>
+ `;
+ document.getElementById('resultado').classList.remove('hidden');
 }
 function guardar(){
-  if(!window.proyectoActual)return;
-  const proyectos=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
-  proyectos.push(window.proyectoActual);
-  localStorage.setItem('dd_proyectos',JSON.stringify(proyectos));
-  alert('Proyecto guardado.');
+ if(!proyectoActual)return;
+ const lista=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
+ lista.push({...proyectoActual,fecha:new Date().toLocaleDateString('es-MX')});
+ localStorage.setItem('dd_proyectos',JSON.stringify(lista));
+ alert('Proyecto guardado en este dispositivo.');
 }
 function guardados(){
-  abrir('guardados');
-  const proyectos=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
-  document.getElementById('lista').innerHTML=proyectos.length
-    ? proyectos.map(p=>`<p>${p.nombre}<br>${p.area.toFixed(2)} m² · ${p.fecha}</p>`).join('<hr>')
-    : 'Todavía no hay proyectos guardados.';
+ const lista=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
+ document.getElementById('lista').innerHTML=lista.length
+ ?lista.map(p=>`<p><b>${p.nombre}</b><br>${p.area.toFixed(2)} m² · ${p.fecha||''}</p>`).join('<hr>')
+ :'Todavía no hay proyectos guardados en este dispositivo.';
+ abrir('guardados');
 }
 </script>
 </body>
