@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>D&D MATERIAL</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#090909;
+  color:#eee;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:30px 20px;
+  text-align:center;
+  border-bottom:1px solid #555;
+  background:#111;
+}
+.logo{
+  color:#c5c5c5;
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:1px 2px 4px #777;
+}
+.sub{color:#aaa;font-size:13px;margin-top:8px}
+main{padding:22px;max-width:600px;margin:auto}
+h2{color:#ccc;font-size:21px}
+.menu button,.action{
+  width:100%;
+  padding:19px;
+  margin:9px 0;
+  border:1px solid #777;
+  border-radius:12px;
+  background:linear-gradient(145deg,#292929,#111);
+  color:#eee;
+  font-size:17px;
+  text-align:left;
+}
+button:active{opacity:.7}
+.panel{
+  border:1px solid #555;
+  border-radius:14px;
+  padding:18px;
+  margin-top:18px;
+  background:#151515;
+}
+label{display:block;color:#bbb;margin:15px 0 7px}
+input{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #777;
+  background:#080808;
+  color:white;
+  font-size:18px;
+}
+.primary{
+  background:linear-gradient(145deg,#ddd,#777);
+  color:#111;
+  font-weight:bold;
+  text-align:center;
+}
+.result{
+  line-height:1.8;
+  color:#ddd;
+  overflow-wrap:anywhere;
+}
+small{color:#999}
+.hidden{display:none}
+.back{
+  background:none;border:0;color:#ccc;
+  font-size:16px;padding:8px 0;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">D&D MATERIAL</div>
+  <div class="sub">CALCULADORA DE MATERIALES</div>
+</header>
+
+<main>
+  <section id="inicio">
+    <h2>Selecciona un módulo</h2>
+    <div class="menu">
+      <button onclick="abrir('plafones')">▰ Plafones</button>
+      <button onclick="proximamente('Muros y bardas')">▤ Muros y bardas</button>
+      <button onclick="proximamente('Forros')">▥ Forros</button>
+      <button onclick="proximamente('Muebles y alacenas')">▣ Muebles y alacenas</button>
+      <button onclick="proximamente('Fibrocemento y Durock')">▧ Fibrocemento y Durock</button>
+      <button onclick="proximamente('Empastado y acabados')">▤ Empastado y acabados</button>
+    </div>
+  </section>
+
+  <section id="plafones" class="hidden">
+    <button class="back" onclick="volver()">← Regresar</button>
+    <h2>PLAFONES</h2>
+    <div class="menu">
+      <button onclick="nuevo()">＋ Proyecto nuevo</button>
+      <button onclick="guardados()">▤ Proyectos guardados</button>
+    </div>
+  </section>
+
+  <section id="nuevo" class="hidden">
+    <button class="back" onclick="abrir('plafones')">← Regresar</button>
+    <h2>Proyecto nuevo</h2>
+    <div class="panel">
+      <label>Largo (metros)</label>
+      <input id="largo" type="number" min="0.01" step="0.01" placeholder="Ej. 5">
+      <label>Ancho (metros)</label>
+      <input id="ancho" type="number" min="0.01" step="0.01" placeholder="Ej. 4">
+      <button class="action primary" onclick="calcular()">CALCULAR MATERIALES</button>
+    </div>
+    <div id="resultado" class="panel hidden"></div>
+  </section>
+
+  <section id="guardados" class="hidden">
+    <button class="back" onclick="abrir('plafones')">← Regresar</button>
+    <h2>Proyectos guardados</h2>
+    <div id="lista" class="panel">Todavía no hay proyectos guardados.</div>
+  </section>
+</main>
+
+<script>
+function ocultar(){
+  ['inicio','plafones','nuevo','guardados'].forEach(id=>
+    document.getElementById(id).classList.add('hidden'));
+}
+function abrir(id){
+  ocultar();
+  document.getElementById(id).classList.remove('hidden');
+}
+function volver(){abrir('inicio')}
+function nuevo(){
+  document.getElementById('largo').value='';
+  document.getElementById('ancho').value='';
+  document.getElementById('resultado').classList.add('hidden');
+  abrir('nuevo');
+}
+function proximamente(nombre){
+  alert(nombre+' estará disponible próximamente.');
+}
+function calcular(){
+  const largo=Number(document.getElementById('largo').value);
+  const ancho=Number(document.getElementById('ancho').value);
+  if(largo<=0||ancho<=0){
+    alert('Ingresa medidas válidas.');
+    return;
+  }
+  const area=largo*ancho;
+  const laminas=Math.ceil(area/(1.22*2.44));
+  const perimetro=2*(largo+ancho);
+  const perimetral=Math.ceil(perimetro/3.05);
+  const datos={
+    nombre:'Plafón '+largo+' x '+ancho+' m',
+    largo,ancho,area,laminas,perimetral,
+    fecha:new Date().toLocaleDateString('es-MX')
+  };
+  const resultado=document.getElementById('resultado');
+  resultado.innerHTML=`
+    <h2>Resultado del proyecto</h2>
+    <div class="result">
+    <b>Superficie:</b> ${area.toFixed(2)} m²<br>
+    <b>Láminas de 1.22 x 2.44 m:</b> ${laminas} piezas<br>
+    <b>Canal perimetral de 3.05 m:</b> ${perimetral} piezas<br>
+    <hr>
+    <small>Estimación inicial. Faltan definir el sistema estructural,
+    separaciones, apoyos y especificaciones para calcular los demás perfiles,
+    anclajes y tornillería. No es un cálculo estructural certificado.</small>
+    </div>
+    <button class="action primary" onclick="guardar()">GUARDAR PROYECTO</button>
+  `;
+  resultado.classList.remove('hidden');
+  window.proyectoActual=datos;
+}
+function guardar(){
+  if(!window.proyectoActual)return;
+  const proyectos=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
+  proyectos.push(window.proyectoActual);
+  localStorage.setItem('dd_proyectos',JSON.stringify(proyectos));
+  alert('Proyecto guardado.');
+}
+function guardados(){
+  abrir('guardados');
+  const proyectos=JSON.parse(localStorage.getItem('dd_proyectos')||'[]');
+  document.getElementById('lista').innerHTML=proyectos.length
+    ? proyectos.map(p=>`<p>${p.nombre}<br>${p.area.toFixed(2)} m² · ${p.fecha}</p>`).join('<hr>')
+    : 'Todavía no hay proyectos guardados.';
+}
+</script>
+</body>
+</html>
